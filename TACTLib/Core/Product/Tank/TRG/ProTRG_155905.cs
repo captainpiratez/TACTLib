@@ -3,7 +3,7 @@ using static TACTLib.Core.Product.Tank.ResourceGraph;
 
 namespace TACTLib.Core.Product.Tank.TRG
 {
-    [ManifestCrypto(AutoDetectVersion = true, Product = TACTProduct.Overwatch)]
+    [ManifestCrypto(AutoDetectVersion = true, Product = TACTProduct.Overwatch, BuildVersions = new uint[] { 156318 })]
     public class ProTRG_155905 : ITRGEncryptionProc
     {
         public byte[] Key(TRGHeader header, int length)

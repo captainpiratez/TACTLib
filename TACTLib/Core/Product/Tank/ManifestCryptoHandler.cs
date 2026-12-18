@@ -147,6 +147,12 @@ namespace TACTLib.Core.Product.Tank {
                 if (metadata.AutoDetectVersion) {
                     AddProvider(metadata.Product, typeof(T), provider, uint.Parse(tt.Name.Split('_')[1]));
                 }
+
+                if (metadata.BuildVersions != null) {
+                    foreach (var buildVersion in metadata.BuildVersions) {
+                        AddProvider(metadata.Product, typeof(T), provider, buildVersion);
+                    }
+                }
             }
         }
 
@@ -161,6 +167,7 @@ namespace TACTLib.Core.Product.Tank {
         public class ManifestCryptoAttribute : Attribute {
             public bool AutoDetectVersion = true;
             public TACTProduct Product = TACTProduct.Overwatch;
+            public uint[]? BuildVersions = null;
         }
     }
 }
